@@ -17,6 +17,6 @@ public class ArchiveTask implements IArchiveTask{
     @Override
     public ArchiveTaskOutput execute(UUID id) {
         final var taskId = repository.persist(id);
-        return null;
+        return new ArchiveTaskOutput(taskId);
     }
 }

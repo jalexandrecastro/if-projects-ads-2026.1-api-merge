@@ -1,5 +1,6 @@
 package br.edu.ifce.mn.ads.ifproject.users.domain.usecases.commands.update_password;
 
+import java.util.UUID;
 import br.edu.ifce.mn.ads.ifproject.users.infra.repositories.IUserRepository;
 import org.springframework.stereotype.Component;
 
@@ -13,7 +14,7 @@ public class UpdateUserPassword implements IUpdateUserPassword {
     }
 
     @Override
-    public UpdateUserPasswordOutput execute(Long id, UpdateUserPasswordInput input) {
+    public UpdateUserPasswordOutput execute(UUID id, UpdateUserPasswordInput input) {
         final var userId = repository.persist(id, input);
         return new UpdateUserPasswordOutput(userId);
     }

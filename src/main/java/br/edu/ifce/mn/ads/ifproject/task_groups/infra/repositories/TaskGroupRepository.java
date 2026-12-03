@@ -1,10 +1,12 @@
 package br.edu.ifce.mn.ads.ifproject.task_groups.infra.repositories;
 
 import br.edu.ifce.mn.ads.ifproject.task_groups.domain.usecases.create.ICreateColumn;
+import br.edu.ifce.mn.ads.ifproject.task_groups.domain.usecases.list.IListColumns;
 import br.edu.ifce.mn.ads.ifproject.task_groups.domain.usecases.update.IRenameColumn;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
 import java.util.UUID;
 
 @Component
@@ -14,6 +16,23 @@ public class TaskGroupRepository implements  ITaskGroupRepository{
 
     public TaskGroupRepository(JdbcClient db) {
         this.db = db;
+    }
+
+    @Override
+    public List<IListColumns.ColumnItem> findByBoardId(UUID boardId) {
+        final var SQL = """
+                SELECT id, name, position FROM task_groups
+                WHERE board_id = ? AND is_archived = false
+                ORDER BY position
+                """;
+        return db.sql(SQL)
+                .param(boardId)
+                .query((rs, rowNum) -> new IListColumns.ColumnItem(
+                        rs.getObject("id", UUID.class),
+                        rs.getString("name"),
+                        rs.getInt("position")
+                ))
+                .list();
     }
 
     @Override

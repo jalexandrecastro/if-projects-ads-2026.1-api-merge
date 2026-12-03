@@ -9,9 +9,9 @@ import java.util.UUID;
 public interface IUserRepository {
     UUID persist(ICreateUser.CreateUserInput input);
 
-    Long persist(Long id, IUpdateUser.UpdateUserInput input);
+    UUID persist(UUID id, IUpdateUser.UpdateUserInput input);
 
-    Long persist(Long id, IUpdateUserPassword.UpdateUserPasswordInput input);
+    UUID persist(UUID id, IUpdateUserPassword.UpdateUserPasswordInput input);
 
-    Long active(Long id);
+    UUID active(UUID id);
 }

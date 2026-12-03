@@ -1,5 +1,6 @@
 package br.edu.ifce.mn.ads.ifproject.users.application.controllers;
 
+import java.util.UUID;
 import br.edu.ifce.mn.ads.ifproject.users.domain.usecases.commands.activate.IActivateUser;
 import br.edu.ifce.mn.ads.ifproject.users.domain.usecases.commands.create.ICreateUser;
 import br.edu.ifce.mn.ads.ifproject.users.domain.usecases.commands.update.IUpdateUser;
@@ -34,7 +35,7 @@ public class UserController {
 
     @PatchMapping("{user_id}")
     public IUpdateUser.UpdateUserOutput patch(
-            @PathVariable("user_id") Long id,
+            @PathVariable("user_id") UUID id,
             @RequestBody IUpdateUser.UpdateUserInput input
     ) {
         return updateUser.execute(id, input);
@@ -42,7 +43,7 @@ public class UserController {
 
     @PatchMapping("{user_id}/password")
     public IUpdateUserPassword.UpdateUserPasswordOutput patch(
-            @PathVariable("user_id") Long id,
+            @PathVariable("user_id") UUID id,
             @RequestBody IUpdateUserPassword.UpdateUserPasswordInput input
     ) {
         return updateUserPassword.execute(id, input);
@@ -50,7 +51,7 @@ public class UserController {
 
     @PatchMapping("{user_id}/active")
     public IActivateUser.ActivateUserOutput patch(
-            @PathVariable("user_id") Long id
+            @PathVariable("user_id") UUID id
     ) {
         return activateUser.execute(id);
     }

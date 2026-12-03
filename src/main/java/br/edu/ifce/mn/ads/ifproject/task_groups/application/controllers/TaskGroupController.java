@@ -3,6 +3,7 @@ package br.edu.ifce.mn.ads.ifproject.task_groups.application.controllers;
 import br.edu.ifce.mn.ads.ifproject.task_groups.domain.usecases.archive.IArchiveTask;
 import br.edu.ifce.mn.ads.ifproject.task_groups.domain.usecases.create.ICreateColumn;
 import br.edu.ifce.mn.ads.ifproject.task_groups.domain.usecases.delete.IDeleteColumn;
+import br.edu.ifce.mn.ads.ifproject.task_groups.domain.usecases.list.IListColumns;
 import br.edu.ifce.mn.ads.ifproject.task_groups.domain.usecases.move.IMoveColumn;
 import br.edu.ifce.mn.ads.ifproject.task_groups.domain.usecases.update.IRenameColumn;
 import org.springframework.web.bind.annotation.*;
@@ -19,12 +20,22 @@ public class TaskGroupController {
     private final IDeleteColumn deleteColumn;
     private final IMoveColumn moveColumn;
 
-    public TaskGroupController(IArchiveTask archiveTask, ICreateColumn createColumn, IRenameColumn renameColumn, IDeleteColumn deleteColumn, IMoveColumn moveColumn) {
+    private final IListColumns listColumns;
+
+    public TaskGroupController(IArchiveTask archiveTask, ICreateColumn createColumn, IRenameColumn renameColumn, IDeleteColumn deleteColumn, IMoveColumn moveColumn, IListColumns listColumns) {
         this.archiveTask = archiveTask;
         this.createColumn = createColumn;
         this.renameColumn = renameColumn;
         this.deleteColumn = deleteColumn;
         this.moveColumn = moveColumn;
+        this.listColumns = listColumns;
+    }
+
+    @GetMapping("board/{board_id}")
+    public IListColumns.ListColumnsOutput getByBoard(
+            @PathVariable("board_id") UUID boardId
+    ){
+        return listColumns.execute(boardId);
     }
 
     @PatchMapping("{task_group_id}/archive")

@@ -1,5 +1,6 @@
 package br.edu.ifce.mn.ads.ifproject.users.domain.usecases.commands.update;
 
+import java.util.UUID;
 import br.edu.ifce.mn.ads.ifproject.users.infra.repositories.IUserRepository;
 import org.springframework.stereotype.Component;
 
@@ -13,7 +14,7 @@ public class UpdateUser implements IUpdateUser{
     }
 
     @Override
-    public UpdateUserOutput execute(Long id, UpdateUserInput input) {
+    public UpdateUserOutput execute(UUID id, UpdateUserInput input) {
         final var userId = repository.persist(id, input);
         return new UpdateUserOutput(userId);
     }

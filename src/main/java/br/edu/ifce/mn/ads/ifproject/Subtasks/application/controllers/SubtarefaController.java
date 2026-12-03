@@ -28,7 +28,7 @@ public class SubtarefaController {
     @GetMapping("/task-groups/{taskId}")
     public ResponseEntity<List<SubtarefaDTOoutput>> listar(@PathVariable UUID taskId){
         List<SubtarefaDTOoutput> lista = subtarefaRepository.listarPorTarefa(taskId);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.ok(lista);
     }
 
     @PatchMapping("{id}/texto")

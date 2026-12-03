@@ -45,7 +45,14 @@ public class TransferOwnership implements ITransferOwnership {
 
         projectRepository.transferOwnership(projectId, input.newOwnerId());
 
-        memberRepository.updateRole(projectId, input.newOwnerId(), ProjectRole.ADMIN.name());
+        memberRepository.updateRole(projectId, input.newOwnerId(), ProjectRole.OWNER.name());
+
+        // O dono anterior continua no projeto como ADMIN
+        if (memberRepository.exists(projectId, currentUserId)) {
+            memberRepository.updateRole(projectId, currentUserId, ProjectRole.ADMIN.name());
+        } else {
+            memberRepository.persist(projectId, currentUserId, ProjectRole.ADMIN.name());
+        }
 
         return new TransferOwnershipOutput(projectId, input.newOwnerId());
     }

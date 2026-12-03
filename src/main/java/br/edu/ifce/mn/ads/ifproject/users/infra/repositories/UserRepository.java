@@ -35,7 +35,7 @@ public class UserRepository implements IUserRepository {
     }
 
     @Override
-    public Long persist(Long id, IUpdateUser.UpdateUserInput input) {
+    public UUID persist(UUID id, IUpdateUser.UpdateUserInput input) {
         final var SQL = """
                 UPDATE users SET username = ?, email = ? WHERE id = ?
                 """;
@@ -49,7 +49,7 @@ public class UserRepository implements IUserRepository {
     }
 
     @Override
-    public Long persist(Long id, IUpdateUserPassword.UpdateUserPasswordInput input) {
+    public UUID persist(UUID id, IUpdateUserPassword.UpdateUserPasswordInput input) {
         final var SQL = """
                 UPDATE users SET password_hash = md5(?) WHERE id = ? AND password_hash = md5(?)
                 """;
@@ -64,7 +64,7 @@ public class UserRepository implements IUserRepository {
     }
 
     @Override
-    public Long active(Long id) {
+    public UUID active(UUID id) {
         final var SQL = """
                 UPDATE users SET is_active = true WHERE id = ?
                 """;
